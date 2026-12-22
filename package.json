@@ -1,0 +1,15 @@
+{
+  "name": "mani-portfolio-v2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive portfolio for Mani Vardhan Reddy",
+  "scripts": {
+    "dev": "node scripts/server.mjs public 5173",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/server.mjs dist 4173",
+    "start": "npm run dev",
+    "test": "node --test scripts/test.mjs"
+  },
+  "engines": {"node": ">=18"}
+}
