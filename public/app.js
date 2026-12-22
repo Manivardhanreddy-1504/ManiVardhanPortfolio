@@ -1,5 +1,5 @@
-import { profile, skillGroups, projects, certifications } from './data.js';
-import { setupInteractiveName, setupDeveloperAvatars } from './interactions.js';
+import { certifications, profile, projects, skillGroups } from './data.js';
+import { setupDeveloperAvatars, setupInteractiveName } from './interactions.js';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -193,7 +193,13 @@ $('#contact-email').href = 'mailto:' + profile.email;
 $('#contact-email').replaceChildren(document.createTextNode(profile.email + ' '),el('span','','↗'));
 $('#call').href = 'tel:' + profile.phone;
 $('#year').textContent = new Date().getFullYear();
-if (profile.resume) { const resume = $('#resume'); resume.href = profile.resume; resume.target = '_blank'; resume.rel = 'noopener noreferrer'; resume.hidden = false; }
+if (profile.resume) {
+    const resume = $('#resume');
+    resume.href = profile.resume;
+    resume.download = 'Mani_Vardhan_Reddy_Resume.pdf';
+    resume.removeAttribute('target');
+    resume.hidden = false;
+}
 for (const [name, url] of [['GitHub',profile.github],['LinkedIn',profile.linkedin]]) {
   if (!url) continue;
   const link = el('a','text-link',name + ' ↗'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
